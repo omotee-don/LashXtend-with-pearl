@@ -1,7 +1,11 @@
-// LASHXTEND WITH PEARL
-// BOOKING FORM FUNCTIONALITY
+/ LASHXTEND WITH PEARL
+// BOOKING FORM FUNCTIONALITY - EMAILJS
 
 const bookingForm = document.getElementById("bookingForm");
+
+emailjs.init({
+    publicKey: "8E_mMP8FbPtyl65cj"
+});
 
 bookingForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -22,50 +26,35 @@ bookingForm.addEventListener("submit", async function(event) {
     submitButton.textContent = "Sending...";
 
     try {
-        const response = await fetch(bookingForm.action, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                "Accept": "application/json"
-            },
-            body: JSON.stringify({
-                name: name,
+        await emailjs.send(
+            "service_evioxr8",
+            "template_ma4plid",
+            {
+                from_name: name,
+                from_email: email,
                 phone: phone,
-                email: email,
                 service: service,
-                date: date,
-                time: time,
-                message: message,
-                _subject: "New LashXtend Booking"
-            })
-        });
+                appointment_date: date,
+                appointment_time: time,
+                message: message
+            }
+        );
 
-        const result = await response.json();
+        alert(
+            "Thank you, " + name + "!\n\n" +
+            "Your booking has been received.\n" +
+            "We will contact you to confirm."
+        );
 
-        if (result.success === true ||
-            result.success === "true") {
-
-            alert(
-                "Thank you, " + name + "!\n\n" +
-                "Your booking has been received.\n" +
-                "The company will contact you to confirm."
-            );
-
-            bookingForm.reset();
-
-        } else {
-            throw new Error(
-                result.message || "Booking could not be sent."
-            );
-        }
+        bookingForm.reset();
 
     } catch (error) {
         alert(
-            "Booking error:" +
-            error. message
+            "Sorry, your booking could not be sent. " +
+            "Please try again."
         );
 
-        console.error(error);
+        console.error("EmailJS Error:", error);
 
     } finally {
         submitButton.disabled = false;
