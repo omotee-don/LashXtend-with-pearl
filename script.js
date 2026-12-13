@@ -61,8 +61,8 @@ bookingForm.addEventListener("submit", async function(event) {
 
     } catch (error) {
         alert(
-            "Sorry, your booking could not be sent. " +
-            "Please try again."
+            "Booking error:" +
+            error. message
         );
 
         console.error(error);
