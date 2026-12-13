@@ -1,28 +1,114 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"content="width=device-width,initial-scale=1.0">
-<title>LashXtend with Pearl</title>
-<link rel="stylesheet"href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LashXtend with Pearl</title>
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
- <header>
-    <h1>LashXtend with Pearl</h1>
-    <p>Enhance Your beauty, Extend Your confidence.</p>
- </header>
- <nav>
-   <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#services">Our Services</a></li>
-      <li><a href="#booking">Book Appointment</a></li>
-   </ul>
- </nav>
- <section id ="home">
-   <h2>Welcome to LashXtend with Pearl</h2>
-   <p>Your Beauty, Our passion. Discover the perfect lashes for every occasion</p>
-   <a href="#booking">Book Your Appointment</a>
- </section>
- <script src="script.js"></script>
+
+    <!-- HEADER -->
+    <header>
+        <h1>LashXtend with Pearl</h1>
+        <p>Enhance Your Beauty, Extend Your Confidence.</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Our Services</a></li>
+            <li><a href="#booking">Book Appointment</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <h2>Welcome to LashXtend with Pearl</h2>
+        <p>Your Beauty, Our Passion. Discover the perfect lashes for every occasion.</p>
+        <a href="#booking">Book Your Appointment</a>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <h2>Our Services</h2>
+
+        <div class="service-card">
+            <h3>Classic Lash Extensions</h3>
+            <p>Beautiful, natural-looking lashes for everyday elegance.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Hybrid Lash Extensions</h3>
+            <p>A lovely combination of classic and volume lashes.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Volume Lash Extensions</h3>
+            <p>Fuller-looking lashes for a glamorous appearance.</p>
+        </div>
+
+        <div class="service-card">
+            <h3>Lash Refill</h3>
+            <p>Maintain your beautiful lashes with a refill appointment.</p>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="booking">
+        <h2>Book Your Appointment</h2>
+        <p>Complete the form below to request an appointment.</p>
+
+        <form id="bookingForm"
+        actions="https://formsubmit.co/ajax/omotoyosigbadamosi036@gmail.com"
+        method="post">
+
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   placeholder="Enter your phone number" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email address">
+
+            <label for="service">Select Your Service</label>
+            <select id="service" name="service" required>
+                <option value="">Choose a service</option>
+                <option value="Classic Lash Extensions">Classic Lash Extensions</option>
+                <option value="Hybrid Lash Extensions">Hybrid Lash Extensions</option>
+                <option value="Volume Lash Extensions">Volume Lash Extensions</option>
+                <option value="Lash Refill">Lash Refill</option>
+            </select>
+
+            <label for="date">Preferred Appointment Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="time">Preferred Appointment Time</label>
+            <input type="time" id="time" name="time" required>
+
+            <label for="message">Additional Information</label>
+            <textarea id="message" name="message"
+                      rows="4"
+                      placeholder="Any special requests?"></textarea>
+
+            <button type="submit">Submit Booking</button>
+
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 LashXtend with Pearl. All Rights Reserved.</p>
+        <p>Beauty begins with confidence.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
